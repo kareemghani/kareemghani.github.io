@@ -103,10 +103,11 @@ ul.rank li::before{content:"♥"}
 /* travel */
 .mapbox{margin-top:28px;overflow-x:auto;background:#080d1e;border:1px solid var(--edge);box-shadow:var(--down)}
 .world{width:100%;min-width:860px;height:auto}
-.world .land{fill:#33427c}.world .been{fill:var(--gold)}.world .next{fill:#b9a5f2}
+.world .land{fill:#33427c}.world .been{fill:var(--gold)}.world .next{fill:#a48df0}
+.world .been,.world .next{filter:drop-shadow(.5px 0 0 #080d1e) drop-shadow(-.5px 0 0 #080d1e) drop-shadow(0 .5px 0 #080d1e) drop-shadow(0 -.5px 0 #080d1e)} /* a thin border, so neighbours don't merge */
 .world text{fill:#fff;font:400 3.4px "Press Start 2P","Courier New",monospace;paint-order:stroke;stroke:#080d1e;stroke-width:1.4px;stroke-linejoin:round}
 .key{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;margin:16px 0 0}
-.key span::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;background:var(--gold)}.key .k-next::before{background:#b9a5f2}
+.key span::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;background:var(--gold)}.key .k-next::before{background:#a48df0}
 
 /* memes */
 .meme{margin:0;background:#a3182c;border:1px solid #000;box-shadow:0 0 0 4px var(--face),0 0 0 5px #000,9px 9px 0 #0008;align-self:start}
@@ -126,6 +127,8 @@ footer a{display:flex;align-items:center;min-height:44px;font-weight:700}
 @media(max-width:900px){.two:not(.project),.entry{grid-template-columns:minmax(0,1fr) 220px}}
 @media(max-width:700px){.tmi{grid-template-columns:minmax(0,1fr)}.hero .in,.two,.two:not(.project),.entry,.project,.jobs>li{grid-template-columns:minmax(0,1fr)}.two .meme,.entry .meme{max-width:280px;margin-inline:auto}}
 @media(max-width:700px){.hero h1{font-size:calc(100cqw/15);white-space:normal}} /* two lines on phones */
+@media(max-width:760px){nav a{padding:0 9px}nav a.logo{font-size:16px}}
+@media(max-width:670px){nav a.logo{width:100%;min-height:32px}}
 @media(max-width:560px){.player{width:calc(100vw - 76px);padding-inline:9px}.wing{width:36px}.top>svg{display:none}.player button{width:86px;font-size:12px}.player .skip{width:34px}.player .prev{display:none}.seek{flex:3}.vol output{display:none}nav a.logo{width:100%;min-height:32px}nav .in{gap:6px}nav a{padding:0 7px;font-size:13px}}
-@media(max-width:374px){nav .in{gap:4px}nav a{padding:0 5px;font-size:12px}}
+@media(max-width:400px){nav .in{gap:4px}nav a{padding:0 5px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
