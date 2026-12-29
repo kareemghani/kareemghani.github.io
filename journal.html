@@ -16,6 +16,7 @@
   <a href="index.html">Home</a>
   <a href="projects.html">Projects</a>
   <a href="journal.html" aria-current="page">Journal</a>
+  <a href="travel.html">Travel</a>
   <a href="tmi.html">TMI</a>
 </div></nav>
 
@@ -27,9 +28,9 @@
 
 <section class="band"><div class="in">
 
-<!-- NEW ENTRY: copy one <article class="entry win"> block, paste it at the top, change the words and the data-title (the file name in its title bar). data-meme picks the picture; leave it empty for a random one. -->
+<!-- NEW ENTRY: copy one <article class="entry win"> block, paste it at the top, change the words and the data-title (the file name in its title bar). The last word in class is the bar colour: red, gold, orange, blue or purple. data-meme picks the picture; leave it empty for a random one. -->
 
-<article class="entry win" data-title="lag_function.sql" data-meme="memes/squint.jpg" data-caption="where did March go?"><div>
+<article class="entry win gold" data-title="lag_function.sql" data-meme="memes/squint.jpg" data-caption="where did March go?"><div>
   <h2>LAG looks at the last row, not the last month</h2>
   <p class="when">Dec 2026</p>
   <p>I wanted month-on-month price changes for each town and flat type. <code>LAG()</code> gives you the previous row, but if nothing sold in March, April gets compared with February and the number is quietly wrong.</p>
@@ -39,21 +40,21 @@
 END AS mom_change_pct</code></pre>
 </div></article>
 
-<article class="entry win" data-title="api_calls.py" data-meme="memes/steal.jpg" data-caption="OneMap, after request 1,716"><div>
+<article class="entry win red" data-title="api_calls.py" data-meme="memes/steal.jpg" data-caption="OneMap, after request 1,716"><div>
   <h2>Never ask an API the same question twice</h2>
   <p class="when">Dec 2026</p>
   <p>Finding coordinates for 1,716 HDB blocks means a lot of calls to OneMap, and it has a rate limit. So the pipeline saves every answer to a Parquet file and only looks up addresses it hasn't seen.</p>
   <p>Two small things help: saving every 200 lookups so a crash doesn't lose everything, and waiting longer after each 429 instead of retrying straight away.</p>
 </div></article>
 
-<article class="entry win" data-title="airflow.dockerfile" data-meme="memes/geoje.jpg" data-caption="when two packages won't get along"><div>
+<article class="entry win blue" data-title="airflow.dockerfile" data-meme="memes/geoje.jpg" data-caption="when two packages won't get along"><div>
   <h2>Give Airflow and your pipeline separate homes</h2>
   <p class="when">Dec 2026</p>
   <p>Airflow comes with a long list of its own pinned packages, and my pipeline has different ones. Rather than make them agree, the Docker image has a second virtual environment just for the pipeline, and each Airflow task calls that Python.</p>
   <p>Airflow only needs to know when to run things. It doesn't need to import pandas.</p>
 </div></article>
 
-<article class="entry win" data-title="memory_maths.txt" data-meme="memes/scream.jpg" data-caption="it needs HOW much RAM?"><div>
+<article class="entry win purple" data-title="memory_maths.txt" data-meme="memes/scream.jpg" data-caption="it needs HOW much RAM?"><div>
   <h2>Do the memory maths first</h2>
   <p class="when">Oct 2024</p>
   <p>My movie recommender compares every film with every other film. With the full MovieLens list that table would have needed over 55 GB of RAM, which my PC does not have.</p>

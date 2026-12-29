@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel | Kareem</title>
+<meta name="description" content="Places Kareem has been to, and what is next on the list.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='12' y='2' width='8' height='9' fill='%235d6b9e'/%3E%3Crect x='5' y='10' width='22' height='20' rx='6' fill='%23c9283c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav aria-label="Main"><div class="in">
+  <a class="logo" href="index.html">Muhd Kareem</a>
+  <a href="index.html">Home</a>
+  <a href="projects.html">Projects</a>
+  <a href="journal.html">Journal</a>
+  <a href="travel.html" aria-current="page">Travel</a>
+  <a href="tmi.html">TMI</a>
+</div></nav>
+
+<main>
+<section class="band"><div class="in">
+  <h1>Places I've been to</h1>
+  <p>I'm really interested in history and travelling. I didn't grow up travelling at all, so I'm filling in this map one country at a time.</p>
+</div></section>
+
+<!-- TO ADD A COUNTRY: edit the lists at the top of travel.js -->
+<section class="band"><div class="in tmi">
+
+  <div class="win wide blue" data-title="world_map.exe">
+    <div class="mapbox" tabindex="0" role="region" aria-label="World map"><svg class="world" viewBox="0 0 288 112" role="img"></svg></div>
+    <p class="key"><span class="k-been">Been there</span><span class="k-next">Planning next</span></p>
+  </div>
+
+  <div class="win gold" data-title="been_there.txt">
+    <h2>Been there</h2>
+    <ol class="rank" id="been"></ol>
+  </div>
+
+  <div class="win purple" data-title="next_stop.txt">
+    <h2>Where I'm planning next</h2>
+    <ol class="rank" id="next"></ol>
+  </div>
+
+</div></section>
+</main>
+
+<footer class="band"><div class="in">
+  <p>Here are my related links! </p>
+  <a href="https://github.com/kareemcodes-2000">GitHub</a>
+  <a href="https://linkedin.com/in/muhdkareembabdulghani">LinkedIn</a>
+</div></footer>
+<script src="memes.js"></script>
+<script src="site.js"></script>
+<script src="map.js"></script>
+<script src="travel.js"></script>
+<script src="player.js"></script>
+</body>
+</html>

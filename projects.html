@@ -16,80 +16,81 @@
   <a href="index.html">Home</a>
   <a href="projects.html" aria-current="page">Projects</a>
   <a href="journal.html">Journal</a>
+  <a href="travel.html">Travel</a>
   <a href="tmi.html">TMI</a>
 </div></nav>
 
 <main>
 <section class="band"><div class="in">
   <h1>Things I've built</h1>
-  <p>Personal projects, competitions and coursework, with the tech stack for each.</p>
+  <p>Personal projects, competitions and coursework, with the tech stack for each. The tag colours match the perfumes on <a href="index.html">Home</a>.</p>
 </div></section>
 
 <section class="band"><div class="in">
-  <article class="win two project full" data-title="hdb_pipeline.py">
+  <article class="win two project full blue" data-title="hdb_pipeline.py">
    <div>
     <h2>HDB resale data pipeline</h2>
     <p class="when">Nov 2026 to now</p>
     <p>Pulls about 245,000 resale flat transactions from data.gov.sg, cleans and checks them, and loads a star schema in PostgreSQL. An API then serves median prices and monthly trends by town.</p>
     <p>It also scrapes MRT stations and uses PostGIS to measure the distance from each block to its nearest one. That part covers Bishan, Woodlands and Tampines so far. Airflow is set to run it every Monday.</p>
-    <ul class="tags"><li>Python</li><li>pandas</li><li>PostgreSQL</li><li>PostGIS</li><li>Airflow</li><li>FastAPI</li><li>Docker</li><li>Beautiful Soup</li><li>pytest</li><li>GitHub Actions</li></ul>
+    <ul class="tags"><li class="red">Python</li><li class="red">pandas</li><li class="gold">PostgreSQL</li><li class="gold">PostGIS</li><li class="blue">Airflow</li><li class="purple">FastAPI</li><li class="blue">Docker</li><li class="red">Beautiful Soup</li><li class="red">pytest</li><li class="blue">GitHub Actions</li></ul>
     <a href="https://github.com/kareemcodes-2000/hdb-pipeline-deproject">View code</a>
    </div>
     <a class="shot" href="project_pictures/hdb_pipeline_project.png" target="_blank" rel="noopener"><img src="project_pictures/hdb_pipeline_project.png" width="1904" height="910" alt="The pipeline in Airflow, with its run history and task graph: extract, transform and scrape_mrt lead into geocode, then load"></a>
   </article>
-  <article class="win two project" data-title="ey_challenge.ipynb">
+  <article class="win two project red" data-title="ey_challenge.ipynb">
    <div>
     <h2>EY AI &amp; Data Challenge</h2>
     <p class="when">2026, competition</p>
     <p>Predicted river water quality across South Africa from Landsat satellite images and TerraClimate weather data. I built more than 30 features, including lagged rainfall, then compared eight machine learning algorithms and tried stacking them.</p>
-    <ul class="tags"><li>Python</li><li>scikit-learn</li><li>XGBoost</li><li>LightGBM</li><li>CatBoost</li><li>Snowflake</li></ul>
+    <ul class="tags"><li class="red">Python</li><li class="red">scikit-learn</li><li class="red">XGBoost</li><li class="red">LightGBM</li><li class="red">CatBoost</li><li class="gold">Snowflake</li></ul>
    </div>
     <a class="shot" href="project_pictures/EY_AI_Data_Challenge.png" target="_blank" rel="noopener"><img src="project_pictures/ey_crop.png" width="1340" height="480" alt="Challenge figures: 11,000+ registrations, 24,000+ model submissions, 670 universities, 134 countries"></a>
   </article>
-  <article class="win two project" data-title="dndfren.html">
+  <article class="win two project purple" data-title="dndfren.html">
    <div>
     <h2>DndFren</h2>
     <p class="when">Apr 2026</p>
     <p>A browser app for running D&amp;D campaigns: character sheets, level-ups, spells, and a battle map with movable tokens.</p>
-    <ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li><li>localStorage</li></ul>
+    <ul class="tags"><li class="purple">JavaScript</li><li class="purple">HTML</li><li class="purple">CSS</li><li class="purple">localStorage</li></ul>
    </div>
     <div class="shot"><img src="project_pictures/dndfren.jpg" width="670" height="470" alt="DndFren battle map with party and enemy tokens on a grid, next to the spell list"></div>
   </article>
-  <article class="win two project" data-title="hr_analytics.sql">
+  <article class="win two project gold" data-title="hr_analytics.sql">
    <div>
     <h2>HR analytics database</h2>
     <p class="when">SMU project, DSA 308</p>
     <p>A database for HR data with role-based access and integrity rules, plus SQL queries on performance, pay equity and career progression.</p>
-    <ul class="tags"><li>SQL</li><li>Supabase</li></ul>
+    <ul class="tags"><li class="gold">SQL</li><li class="gold">Supabase</li></ul>
    </div>
     <a class="shot" href="project_pictures/hr_database_project.png" target="_blank" rel="noopener"><img src="project_pictures/hr_crop.png" width="555" height="694" alt="Database diagram linking employees to salaries, reviews, departments, job titles and projects"></a>
   </article>
-  <article class="win two project" data-title="movie_recommender.py">
+  <article class="win two project red" data-title="movie_recommender.py">
    <div>
     <h2>Movie recommender</h2>
     <p class="when">Oct 2024</p>
     <p>Pick a film and get similar ones, using genre similarity and collaborative filtering on MovieLens ratings.</p>
-    <ul class="tags"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>Surprise</li><li>Streamlit</li></ul>
+    <ul class="tags"><li class="red">Python</li><li class="red">pandas</li><li class="red">scikit-learn</li><li class="red">Surprise</li><li class="purple">Streamlit</li></ul>
     <a href="https://github.com/kareemcodes-2000/Movie-Recommender-with-Some-Visualisation">View code</a>
    </div>
     <div data-meme="memes/pout.jpg" data-caption="so many films, nothing to watch"></div>
   </article>
-  <article class="win two project" data-title="lazy_calendar.py">
+  <article class="win two project purple" data-title="lazy_calendar.py">
    <div>
     <h2>Lazy Calendar</h2>
     <p class="when">Sep 2024</p>
     <p>Adds events to Google Calendar in bulk, sends reminders and shows the week ahead.</p>
-    <ul class="tags"><li>Python</li><li>Kivy</li><li>Google Calendar API</li><li>OAuth 2.0</li></ul>
+    <ul class="tags"><li class="red">Python</li><li class="purple">Kivy</li><li class="purple">Google Calendar API</li><li class="purple">OAuth 2.0</li></ul>
     <a href="https://github.com/kareemcodes-2000/Lazy-Calendar">View code</a>
    </div>
     <div data-meme="memes/gym.jpg" data-caption="when two meetings clash"></div>
   </article>
-  <article class="win two project" data-title="hdb_prices.R">
+  <article class="win two project orange" data-title="hdb_prices.R">
    <div>
     <h2>Predicting HDB prices</h2>
     <p class="when">Sep 2024</p>
     <p>Compared linear, ridge, lasso and XGBoost models for predicting HDB housing prices.</p>
-    <ul class="tags"><li>R</li><li>glmnet</li><li>XGBoost</li><li>caret</li></ul>
+    <ul class="tags"><li class="orange">R</li><li class="orange">glmnet</li><li class="orange">XGBoost</li><li class="orange">caret</li></ul>
    </div>
     <div data-meme="memes/steal.jpg" data-caption="me, looking at HDB prices"></div>
   </article>

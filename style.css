@@ -1,28 +1,32 @@
 /* Retro desktop: every .win is a window with a title bar */
 :root{color-scheme:dark;
---wall:#0b1023;--dot:#131b38;--face:#222d54;--bg:#141b33;--ink:#e6eaf7;--hi:#5468a8;--lo:#080b19;--edge:#000;
+--wall:#060914;--dot:#0c1226;--gold:#ffd84d;--face:#222d54;--bg:#141b33;--ink:#e6eaf7;--hi:#5468a8;--lo:#080b19;--edge:#000;
 --feature:#35131f;--red:#ff7a7a;--bar:#8f1424;
 --up:inset 2px 2px 0 var(--hi),inset -2px -2px 0 var(--lo);--down:inset 2px 2px 0 var(--lo),inset -2px -2px 0 var(--hi)}
+/* the perfume colours: --bar is the deep shade, --lit the bright one. Used on windows and tags */
+.red{--bar:#8f1424;--lit:#e8475f}.gold{--bar:#6e4d00;--lit:#f6c945}.orange{--bar:#8a3a10;--lit:#ff8f5a}.blue{--bar:#14567f;--lit:#6fcdf5}.purple{--bar:#51389a;--lit:#b9a5f2}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color:var(--ink);font:16px/1.6 Verdana,Tahoma,"DejaVu Sans",sans-serif;overflow-x:clip;background:var(--wall) conic-gradient(var(--dot) 25%,#0000 0 50%,var(--dot) 0 75%,#0000 0) 0 0/4px 4px}
 h1,h2,h3,.logo{font-family:"Press Start 2P","Courier New",monospace;font-weight:400;line-height:1.45;text-wrap:balance;margin:0}
 h1+p,h2+p:not(.when){margin-top:18px}
-h1{font-size:clamp(22px,2.9vw,34px)}h2{font-size:clamp(17px,1.8vw,22px)}h3{font-size:14px}
+/* text sizes. Pixel font: 30 page title, 20 window heading, 14 job title, 12 title bar. Verdana: 16 text, 14 small, 12 player */
+h1{font-size:clamp(22px,2.6vw,30px)}h2{font-size:clamp(17px,1.7vw,20px)}h3{font-size:14px}
 p{margin:.8em 0;max-width:66ch}
 a{color:inherit;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
 a:hover{color:var(--red)}
 :focus-visible{outline:2px dashed var(--red);outline-offset:3px}
 img,svg{display:block;max-width:100%}
 svg{shape-rendering:crispEdges}
-.band{padding:clamp(16px,2.4vw,30px) max(5vw,14px)}
+.band{padding:14px max(5vw,14px)}main>.band:first-child{padding-top:32px}main{padding-bottom:18px}
 .in{max-width:1160px;margin:auto}
 
 /* windows and buttons */
 .win{background:var(--bg);border:1px solid var(--edge);box-shadow:inset 0 0 0 5px var(--face),5px 5px 0 #0008;padding:clamp(20px,3vw,40px)}
-.win::before{background:linear-gradient(90deg,var(--bar) 60%,#c22a3a);color:#fff}
+.win::before{background:var(--bar);border-bottom:3px solid var(--lit);color:#fff}
 .win::before{content:attr(data-title);display:block;grid-column:1/-1;margin:calc(-1*clamp(20px,3vw,40px) + 5px) calc(-1*clamp(20px,3vw,40px) + 5px) 0;padding:8px 12px;font:400 12px "Press Start 2P","Courier New",monospace}
 .plain{background:var(--face)}
-nav a,.btn,.player button,.pop button{background:var(--face);color:var(--ink);border:1px solid var(--edge);box-shadow:var(--up);border-radius:0;cursor:pointer;font:700 15px Verdana,Tahoma,sans-serif}
+nav a,.btn,.player button,.pop button{background:var(--face);color:var(--ink);border:1px solid var(--edge);box-shadow:var(--up);border-radius:0;cursor:pointer;font:700 14px Verdana,Tahoma,sans-serif}
+nav [aria-current]{background:var(--gold);color:#12172e}nav a[aria-current]:hover{color:#12172e}
 nav a:active,.btn:active,.player button:active,nav [aria-current]{box-shadow:var(--down)}
 
 nav{background:var(--face);border-bottom:1px solid var(--edge);box-shadow:var(--up);padding:9px max(5vw,14px)}
@@ -42,11 +46,11 @@ body{padding-bottom:150px}
 .top{display:flex;align-items:center;gap:10px}
 .top svg{flex:none;width:44px;border:1px solid var(--edge)}
 .name{flex:1}.name b{display:block;font-size:12px;line-height:1.35}
-.player button{flex:none;width:98px;min-height:44px;padding:0;font-size:13px;white-space:nowrap}
+.player button{flex:none;width:98px;min-height:44px;padding:0;white-space:nowrap}
 .top{gap:8px}.player .skip{width:38px;font-size:15px}.player .skip svg{width:16px;margin:auto;border:0}
 .bars{display:flex;gap:4px 18px;margin-top:4px}
 .seek,.vol{display:flex;align-items:center;gap:7px;flex:3}.vol{flex:2}
-.player input{flex:1;width:40px;height:26px;margin:0;accent-color:#e0485a;cursor:pointer}
+.player input{flex:1;width:40px;height:26px;margin:0;accent-color:var(--gold);cursor:pointer}
 .vol i{position:absolute;clip-path:inset(50%)}.vol svg{flex:none;width:16px}
 
 /* home */
@@ -54,54 +58,62 @@ body{padding-bottom:150px}
 /* the pixel font is 1em per letter; 28 letters less the blank after the full stop ends at the last bottle. Change 27.625 if the heading changes */
 .hero .in{container-type:inline-size}
 .hero h1{grid-column:1/-1;font-size:calc(100cqw/27.625);white-space:nowrap}.txt p:first-child{margin-top:0}.txt p:last-child{margin-bottom:0}
-.me{width:100%;max-width:310px;justify-self:center}
+.ps{font-size:14px;color:#a9b4da}
 .shelf{display:flex;align-items:flex-end;justify-content:space-between;gap:2%;border-bottom:16px solid var(--ink)}
 .shelf button{flex:1;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
 .shelf button:hover{translate:0 -8px}
 .shelf svg{width:100%;height:auto;overflow:visible;shape-rendering:auto}
 .mist{position:fixed;z-index:8;pointer-events:none;opacity:0;animation:mist .95s ease-out}
 @keyframes mist{from{opacity:.95;transform:scale(.4)}to{opacity:0;transform:translate(var(--x),var(--y)) scale(1.7)}}
-.two{display:grid;grid-template-columns:3fr 2fr;gap:clamp(24px,4vw,56px);align-items:center}
+.two,.entry{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:28px clamp(24px,4vw,52px);align-items:start}
 .jobs{list-style:none;padding:0;margin:20px 0 0}
 .jobs>li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;align-items:baseline;padding:22px 0;border-top:2px dashed var(--hi)}
 .jobs>li:last-child{padding-bottom:0}
 .jobs p,.jobs ul{grid-column:1/-1;margin:0}
 .jobs p{font-weight:700;color:var(--red)}
-.jobs ul{padding-left:20px;margin-top:8px;max-width:86ch;list-style:square}
+.jobs ul{padding-left:20px;margin-top:8px;list-style:square}
 .jobs ul li{margin:5px 0}
-.win>h2{margin-top:26px}
+.win>h2{margin-top:28px}
 .when{font-size:14px;margin:.4em 0}
 
 /* projects: one per row, picture on the right */
-.project{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-bottom:26px}
-.shot{border:1px solid #000;box-shadow:0 0 0 4px var(--face),0 0 0 5px #000,9px 9px 0 #0008;justify-self:center;margin:6px}
+.project{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-bottom:28px}
+.shot{border:1px solid #000;box-shadow:0 0 0 4px var(--face),0 0 0 5px #000,9px 9px 0 #0008;justify-self:center;margin:5px}
 .shot img{width:auto;height:auto;max-height:420px}
 .project.full{grid-template-columns:minmax(0,1fr)}.full .shot img{max-height:none}
-.project .meme{max-width:290px;margin:auto}
+.project .meme{max-width:290px;margin-inline:auto}
 .tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:10px 0}
-.tags li{background:var(--face);border:1px solid var(--edge);box-shadow:inset 1px 1px 0 var(--hi),inset -1px -1px 0 var(--lo);padding:3px 9px;font-size:13px}
+.tags li{background:var(--bar,var(--face));color:#fff;border:1px solid var(--edge);box-shadow:inset 5px 0 0 var(--lit,var(--hi));padding:3px 9px 3px 13px;font-size:14px}
 
 /* journal */
-.entry{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:clamp(24px,4vw,56px);align-items:center;margin-bottom:26px}
+.entry{margin-bottom:28px}
 pre{overflow-x:auto;background:#070a17;color:#ffc9a3;border:1px solid var(--edge);padding:16px;font-size:14px;line-height:1.5}
 :not(pre)>code{background:var(--feature);padding:1px 5px;font-size:.9em;overflow-wrap:anywhere}
 
 /* TMI */
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;text-decoration:none}
-.tmi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.tmi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
 .wide{grid-column:1/-1}
 .rank{list-style:none;counter-reset:n;padding:0;margin:18px 0 0}
 .rank li{counter-increment:n;display:flex;align-items:center;gap:14px;padding:11px 0;border-top:2px dashed var(--hi);font-weight:700}
-.rank li::before{content:counter(n);flex:none;width:34px;height:34px;display:grid;place-items:center;background:var(--bar);color:#fff;font:400 13px "Press Start 2P","Courier New",monospace}
+.rank li::before{content:counter(n);flex:none;width:34px;height:34px;display:grid;place-items:center;background:var(--gold);color:#12172e;font:400 14px "Press Start 2P","Courier New",monospace}
 ul.rank li::before{content:"♥"}
 .rank .empty{font-weight:400;color:#93a0cc}.rank .empty::before{background:var(--face);color:#93a0cc}
 
+/* travel */
+.mapbox{margin-top:28px;overflow-x:auto;background:#080d1e;border:1px solid var(--edge);box-shadow:var(--down)}
+.world{width:100%;min-width:860px;height:auto}
+.world .land{fill:#33427c}.world .been{fill:var(--gold)}.world .next{fill:#b9a5f2}
+.world text{fill:#fff;font:400 3.4px "Press Start 2P","Courier New",monospace;paint-order:stroke;stroke:#080d1e;stroke-width:1.4px;stroke-linejoin:round}
+.key{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;margin:16px 0 0}
+.key span::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;background:var(--gold)}.key .k-next::before{background:#b9a5f2}
+
 /* memes */
-.meme{margin:0;background:#a3182c;border:1px solid #000;box-shadow:0 0 0 4px var(--face),0 0 0 5px #000,9px 9px 0 #0008;align-self:center}
+.meme{margin:0;background:#a3182c;border:1px solid #000;box-shadow:0 0 0 4px var(--face),0 0 0 5px #000,9px 9px 0 #0008;align-self:start}
 .meme svg,.meme img{width:100%;height:auto}
-.meme figcaption{background:var(--face);padding:8px 10px;font-size:13px;line-height:1.4;text-align:center}
+.meme figcaption{background:var(--face);padding:8px 10px;font-size:14px;line-height:1.4;text-align:center}
 .pop{position:fixed;right:22px;bottom:22px;width:min(260px,66vw);z-index:9;animation:pop .3s steps(4)}
-.pop figcaption{font-size:15px;font-weight:700}
+.pop figcaption{font-weight:700}
 .pop button{position:absolute;top:-22px;right:-12px;width:44px;height:44px;font-size:20px}
 @keyframes pop{from{transform:scale(.3)}}
 
@@ -111,8 +123,9 @@ footer p{margin:0 auto 0 0}
 footer a{display:flex;align-items:center;min-height:44px;font-weight:700}
 
 @media(max-width:1120px){.pop{bottom:165px}}
-@media(max-width:900px){.entry{grid-template-columns:1fr}.entry .meme{max-width:260px;justify-self:center}}
-@media(max-width:700px){.tmi{grid-template-columns:minmax(0,1fr)}.hero .in,.two,.project,.jobs>li{grid-template-columns:minmax(0,1fr)}.two .meme{max-width:280px;margin:auto}}
+@media(max-width:900px){.two:not(.project),.entry{grid-template-columns:minmax(0,1fr) 220px}}
+@media(max-width:700px){.tmi{grid-template-columns:minmax(0,1fr)}.hero .in,.two,.two:not(.project),.entry,.project,.jobs>li{grid-template-columns:minmax(0,1fr)}.two .meme,.entry .meme{max-width:280px;margin-inline:auto}}
 @media(max-width:700px){.hero h1{font-size:calc(100cqw/15);white-space:normal}} /* two lines on phones */
-@media(max-width:560px){.player{width:calc(100vw - 76px);padding-inline:9px}.wing{width:36px}.top>svg{display:none}.player button{width:86px}.player .skip{width:34px}.player .prev{display:none}.seek{flex:3}.vol output{display:none}nav a.logo{width:100%;min-height:32px}nav a{padding:0 11px}}
+@media(max-width:560px){.player{width:calc(100vw - 76px);padding-inline:9px}.wing{width:36px}.top>svg{display:none}.player button{width:86px;font-size:12px}.player .skip{width:34px}.player .prev{display:none}.seek{flex:3}.vol output{display:none}nav a.logo{width:100%;min-height:32px}nav .in{gap:6px}nav a{padding:0 7px;font-size:13px}}
+@media(max-width:374px){nav .in{gap:4px}nav a{padding:0 5px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
