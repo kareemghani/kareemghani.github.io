@@ -1,9 +1,7 @@
-/* ADD YOUR OWN MEMES HERE
-   1. Drop an image into the memes/ folder (square ones fit best)
-   2. Add a line like:  { img: "memes/minami.jpg", alt: "Minami looking confused" },
-   They turn up at random across the site. To pin one to a spot, put data-meme="memes/minami.jpg" on that part of the page,
-   and data-caption="..." if you want a caption.
-   The others are drawn in code: pick a face (happy, cry, shock, smug, dead) and two lines of text. */
+/* PICTURES
+   Drop an image into the memes/ folder, then put data-meme="memes/yourpicture.jpg" on the part of the page where it goes,
+   and data-caption="..." for the words below it. The perfumes on Home use data-pic and data-says instead.
+   This list describes the pictures for people who can't see them. A journal entry with an empty data-meme gets a random one from here. */
 const MEMES = [
   { img: "memes/pout.jpg", alt: "Pouting in a recording booth with headphones on" },
   { img: "memes/scream.jpg", alt: "Screaming at the camera in the dark" },
@@ -15,12 +13,4 @@ const MEMES = [
   { img: "memes/cat.jpg", alt: "A blank stare above a doodle of a sweating white cat" },
   { img: "memes/my-heart.jpg", alt: "Posing with both hands raised in a white My Heart top" },
   { img: "memes/squint.jpg", alt: "Frowning right into the camera in a backwards cap and headphones" },
-  { face: "happy", top: "LOVE ATTACK", bottom: "on loop. again." },
-  { face: "cry",   top: "pipeline passed", bottom: "on my laptop" },
-  { face: "shock", top: "429", bottom: "too many requests" },
-  { face: "smug",  top: "just one more", bottom: "fancam then I'll code" },
-  { face: "dead",  top: "55 GB of RAM", bottom: "for a movie recommender" },
-  { face: "smug",  top: "SELECT *", bottom: "FROM rescene" },
-  { face: "shock", top: "comeback teaser", bottom: "at midnight?!" },
-  { face: "happy", top: "smells like", bottom: "clean data" },
 ];
