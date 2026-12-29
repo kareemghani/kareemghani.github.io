@@ -1,1 +1,4 @@
 .claude/
+# full-size originals: the site uses the smaller copies
+memes/photo_*
+memes/soloshot.jpg

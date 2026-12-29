@@ -5,30 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Journal | Kareem</title>
 <meta name="description" content="Short notes on things Kareem has learnt while building.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='12' y='2' width='8' height='9' fill='%233d0a24'/%3E%3Crect x='5' y='10' width='22' height='20' rx='6' fill='%23ff5c8a'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='12' y='2' width='8' height='9' fill='%235d6b9e'/%3E%3Crect x='5' y='10' width='22' height='20' rx='6' fill='%23c9283c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <nav aria-label="Main"><div class="in">
-  <a class="logo" href="index.html">Kareem</a>
+  <a class="logo" href="index.html">Muhd Kareem</a>
   <a href="index.html">Home</a>
   <a href="projects.html">Projects</a>
   <a href="journal.html" aria-current="page">Journal</a>
+  <a href="tmi.html">TMI</a>
 </div></nav>
 
 <main>
-<section class="band pink"><div class="in">
+<section class="band"><div class="in">
   <h1>Things I've learnt</h1>
   <p>Short notes to my future self, mostly from building my projects.</p>
 </div></section>
 
 <section class="band"><div class="in">
 
-<!-- NEW ENTRY: copy one <article class="entry"> block, paste it at the top, change the words. -->
+<!-- NEW ENTRY: copy one <article class="entry win"> block, paste it at the top, change the words and the data-title (the file name in its title bar). data-meme picks the picture; leave it empty for a random one. -->
 
-<article class="entry"><div>
+<article class="entry win" data-title="lag_function.sql" data-meme="memes/squint.jpg" data-caption="where did March go?"><div>
   <h2>LAG looks at the last row, not the last month</h2>
   <p class="when">Dec 2026</p>
   <p>I wanted month-on-month price changes for each town and flat type. <code>LAG()</code> gives you the previous row, but if nothing sold in March, April gets compared with February and the number is quietly wrong.</p>
@@ -38,21 +39,21 @@
 END AS mom_change_pct</code></pre>
 </div></article>
 
-<article class="entry"><div>
+<article class="entry win" data-title="api_calls.py" data-meme="memes/steal.jpg" data-caption="OneMap, after request 1,716"><div>
   <h2>Never ask an API the same question twice</h2>
   <p class="when">Dec 2026</p>
   <p>Finding coordinates for 1,716 HDB blocks means a lot of calls to OneMap, and it has a rate limit. So the pipeline saves every answer to a Parquet file and only looks up addresses it hasn't seen.</p>
   <p>Two small things help: saving every 200 lookups so a crash doesn't lose everything, and waiting longer after each 429 instead of retrying straight away.</p>
 </div></article>
 
-<article class="entry"><div>
+<article class="entry win" data-title="airflow.dockerfile" data-meme="memes/geoje.jpg" data-caption="when two packages won't get along"><div>
   <h2>Give Airflow and your pipeline separate homes</h2>
   <p class="when">Dec 2026</p>
   <p>Airflow comes with a long list of its own pinned packages, and my pipeline has different ones. Rather than make them agree, the Docker image has a second virtual environment just for the pipeline, and each Airflow task calls that Python.</p>
   <p>Airflow only needs to know when to run things. It doesn't need to import pandas.</p>
 </div></article>
 
-<article class="entry"><div>
+<article class="entry win" data-title="memory_maths.txt" data-meme="memes/scream.jpg" data-caption="it needs HOW much RAM?"><div>
   <h2>Do the memory maths first</h2>
   <p class="when">Oct 2024</p>
   <p>My movie recommender compares every film with every other film. With the full MovieLens list that table would have needed over 55 GB of RAM, which my PC does not have.</p>
@@ -69,5 +70,6 @@ END AS mom_change_pct</code></pre>
 </div></footer>
 <script src="memes.js"></script>
 <script src="site.js"></script>
+<script src="player.js"></script>
 </body>
 </html>
